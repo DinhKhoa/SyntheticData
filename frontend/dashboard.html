@@ -1,0 +1,569 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html lang="vi-VN" class="js no-touch cssanimations csstransitions">
+<head id="Head">
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="css/style.css">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cán bộ - Giảng viên | DUE Portal</title>
+    <meta id="MetaCopyright" name="COPYRIGHT" content="Copyright 2026 by DNN Corp">
+    <link type="image/x-icon" rel="shortcut icon" href="images/img_039.bin">
+    <style>
+        /* Sidebar Styling - DUE Specific */
+        .wd-left-nav {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .sidebar-section {
+            border: 1px solid #e1e1e1;
+            background: #fff;
+        }
+        .sidebar-header {
+            color: #005da7;
+            padding: 10px 15px;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 17px;
+            border-bottom: 1px solid #e1e1e1;
+        }
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .sidebar-menu li {
+            border-bottom: 1px solid #eee;
+        }
+        .sidebar-menu li:last-child {
+            border-bottom: none;
+        }
+        .sidebar-menu a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 15px;
+            color: #000000;
+            background-color: #F4F4F4;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+        .sidebar-menu a:hover {
+            background: #f9f9f9;
+            color: #005da7;
+        }
+        .sidebar-menu a.active {
+            background: #005da7;
+            color: #fff !important;
+            font-weight: bold;
+        }
+        .sidebar-menu i.arrow {
+            font-style: normal;
+            font-family: monospace;
+            font-size: 14px;
+            color: #999;
+        }
+        .sidebar-menu a.active i.arrow {
+            color: #fff;
+        }
+
+        /* Submenu */
+        .sidebar-submenu {
+            background: #f9f9f9;
+            padding-left: 10px;
+        }
+        .sidebar-submenu a {
+            display: block;
+            padding: 8px 15px;
+            font-size: 14px;
+            color: #000000;
+            text-decoration: none;
+            border-bottom: 1px dotted #ccc;
+        }
+        .sidebar-submenu a:last-child {
+            border-bottom: none;
+        }
+
+        /* Content Area */
+        .dashboard-main {
+            padding-top: 20px;
+            margin-bottom: 40px;
+        }
+
+        /* Table Styling */
+        .bang-danh-sach {
+            border-color: #B0B0B0;
+            border-width: 1px;
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #005da7;
+            font-size: 14px;
+        }
+        .bang-danh-sach th {
+            background: #C8DADA;
+            padding: 10px;
+            border: 1px solid #005da7;
+            text-align: center;
+            font-weight: bold;
+        }
+        .bang-danh-sach td {
+            padding: 8px 10px;
+            border: 1px solid #005da7;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .grade-input {
+            width: 65px; /* Tăng nhẹ chiều rộng để đủ chỗ cho nút tăng giảm */
+            text-align: center !important;
+            border: none;
+            background: transparent;
+            outline: none;
+            padding-left: 15px; /* Bù trừ cho nút tăng giảm bên phải để số ở giữa */
+            font-family: inherit;
+            font-size: inherit;
+            color: inherit;
+        }
+
+        /* Chỉ ẩn nút tăng giảm cho các cột tính toán (TB, Thang 4) */
+        .grade-tb::-webkit-outer-spin-button,
+        .grade-tb::-webkit-inner-spin-button,
+        .grade-thang4::-webkit-outer-spin-button,
+        .grade-thang4::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        .grade-tb, .grade-thang4 {
+            padding-left: 0 !important; /* Không cần bù trừ khi không có nút */
+            -moz-appearance: textfield;
+            appearance: textfield;
+        }
+        .btn-action {
+            padding: 5px 10px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-family: Arial, Helvetica, sans-serif;
+            transition: color 0.2s;
+        }
+        .btn-action:hover:not(:disabled) {
+            color: #005da7;
+            text-decoration: underline;
+        }
+        .pagination-wrapper {
+            margin-top: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            align-items: center;
+        }
+        .btn-save { background: #f5f5f5; color: #0867B0; border: 1px solid #646464;}
+
+        /* Search Box Refinement */
+        .wd-form-search {
+            position: relative;
+            display: flex;
+            align-items: center;
+            margin-right: 15px;
+        }
+        .wd-form-search input.txt-search {
+            padding-right: 35px !important;
+            border-radius: 20px !important;
+            border: 1px solid #ddd !important;
+            height: 30px !important;
+            width: 180px !important;
+            font-size: 12px;
+            background: #fff url('images/img_030.png') no-repeat right 10px center !important;
+            background-size: 16px !important;
+            filter: none !important;
+            opacity: 1 !important;
+            outline: none !important;
+        }
+
+
+
+
+        /* Auth Dropdown Refinement */
+        .wd-header-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+        }
+        .user-auth-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .user-name-link {
+            color: #005da7;
+            text-decoration: none;
+            font-size: 13px;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        .user-avatar-trigger {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid #ddd;
+        }
+        .user-avatar-trigger img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .auth-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: #fff;
+            border: 1px solid #ddd;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            border-radius: 4px;
+            padding: 5px 0;
+            min-width: 120px;
+            z-index: 1000;
+            display: none;
+            margin-top: 5px;
+        }
+        .auth-dropdown:before {
+            content: "";
+            position: absolute;
+            bottom: 100%;
+            right: 12px;
+            border-width: 6px;
+            border-style: solid;
+            border-color: transparent transparent #fff transparent;
+        }
+        .auth-dropdown a {
+            display: block;
+            padding: 8px 15px;
+            color: #333;
+            text-decoration: none;
+            font-size: 12px;
+        }
+        .auth-dropdown a:hover {
+            background: #f5f5f5;
+            color: #d9534f;
+        }
+
+        /* Modal Excel Styling */
+        .grading-import-modal-unique {
+            display: none !important;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .grading-import-modal-unique.show {
+            display: block !important;
+        }
+        .excel-modal-content {
+            background-color: #fff;
+            margin: 5% auto;
+            width: 800px;
+            border: 1px solid #888;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        .excel-modal-header {
+            background: #f5f5f5;
+            padding: 10px 15px;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .excel-modal-header h2 {
+            font-size: 16px;
+            margin: 0;
+            color: #333;
+            font-weight: bold;
+        }
+        .close-modal {
+            cursor: pointer;
+            font-size: 20px;
+            font-weight: bold;
+            color: #666;
+        }
+        .excel-modal-body {
+            padding: 20px;
+        }
+        .excel-instruction {
+            font-size: 13px;
+            color: #444;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        .excel-action-group {
+            border: 1px solid #ddd;
+            padding: 15px;
+            background: #fcfcfc;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+        .excel-btn {
+            padding: 2px 20px;
+            font-size: 13px;
+            cursor: pointer;
+            border: 1px solid #ccc;
+            background: #fff;
+            transition: background 0.2s;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .excel-btn:hover { background: #f0f0f0; }
+        .excel-btn-primary {
+            background: #217346;
+            color: #fff;
+            border-color: #1e6a41;
+        }
+        .excel-btn-primary:hover { background: #1a5c38; }
+        
+        .excel-icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+        }
+        .excel-icon-btn:hover { transform: scale(1.1); }
+        .excel-icon-btn img { width: 24px; height: 24px; }
+
+        /* Dashboard Card Wrapper - New Style */
+        .dashboard-card {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 20px 15px 15px 15px;
+            margin: 25px auto;
+            position: relative;
+            background: #fff;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .dashboard-card-title {
+            position: absolute;
+            top: -12px;
+            left: 15px;
+            background: #fff;
+            padding: 0 10px;
+            color: #0000FF;
+            font-size: 16px;
+            font-family: Arial, Helvetica, sans-serif;
+            text-transform: uppercase;
+        }
+
+    </style>
+</head>
+<body id="Body">
+    <form id="Form" class="mm-page">
+        <div class="wd-wapper">
+            <!-- Header (Sync with Index) -->
+            <div class="wd-head-container">
+                <div class="wd-center">
+                    <div class="wd-top-header">
+                        <div id="dnn_headerTopLeftPane" class="wd-top-left">
+                            <div class="DNNModuleContent ModGGMenuC">
+                                <ul class="wd-list-menu-l">
+                                    <li class="first"><a href="#">Tin tức & Sự kiện</a></li>
+                                    <li><a href="#">Thông báo</a></li>
+                                    <li><a href="#">Báo chí viết về DUE</a></li>
+                                    <li><a href="#">Văn bản - Tài liệu pháp luật</a></li>
+                                    <li><a href="#">Văn phòng số</a></li>
+                                    <li><a href="#">Lịch tuần</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="wd-top-right">
+                            <div class="DNNModuleContent ModGGMenuC">
+                                <ul class="wd-list-menu-r">
+                                    <li><a href="#">Phòng</a></li>
+                                    <li><a href="#">Khoa</a></li>
+                                    <li><a href="#">Trung tâm</a></li>
+                                    <li><a href="#">Đoàn thể</a></li>
+                                </ul>
+                            </div>
+                            <div class="wd-language">
+                                <div class="language-object sf-hidden"></div>
+                                <div class="language-object-override">
+                                    <span title="English (United States)" class="Language"><a href="#"><img src="images/img_040.gif" alt=""></a></span>
+                                    <span title="Tiếng Việt (Việt Nam)" class="Language selected"><img alt="vi-VN" src="images/img_041.gif"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="dnn_headerContentPane" class="wd-header-content">
+                    <div class="wd-center">
+                        <div class="wd-header-main-row">
+                            <h1 class="wd-logo-wrapper">
+                                <a class="wd-logo" href="index.html">
+                                    <img src="images/img_042.png" alt="DHKT">
+                                </a>
+                            </h1>
+                            <div class="wd-header-actions">
+                                <!-- Auth Section -->
+                                <div class="wd-container-login" id="header-auth-section">
+                                    <a id="dnn_dnnLogin_loginLink" class="wd-login-link" href="#">Đăng nhập</a>
+                                </div>
+                                <!-- Search Section -->
+                                <div class="wd-form-search">
+                                    <input type="text" placeholder="Tìm kiếm..." class="txt-search">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="wd-header-menu-row">
+                        <div class="wd-center">
+                            <div class="menu">
+                                <ul>
+                                    <li><a href="#">Giới thiệu</a></li>
+                                    <li><a href="#">Tuyển sinh</a></li>
+                                    <li><a href="#">Đào tạo</a></li>
+                                    <li><a href="#">Nghiên cứu khoa học</a></li>
+                                    <li><a href="#">Hợp tác quốc tế</a></li>
+                                    <li><a href="#">Đảm bảo chất lượng</a></li>
+                                    <li><a href="#">Dịch vụ & hỗ trợ</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <div id="content" class="wd-center dashboard-main">
+                <div style="display: flex; flex-wrap: wrap;">
+                    <!-- Sidebar -->
+                    <div class="wd-left-nav" style="flex: 0 0 25%; max-width: 25%; padding-right: 20px;">
+                        <div class="sidebar-section">
+                            <div class="sidebar-header">Trình đơn cá nhân</div>
+                            <ul class="sidebar-menu">
+                                <li><a href="#">Thời khóa biểu cá nhân <i class="arrow">&gt;</i></a></li>
+                                <li><a href="#">Báo nghỉ - Báo bù <i class="arrow">&gt;</i></a></li>
+                                <li>
+                                    <a href="#" class="active">Hệ chính quy <i class="arrow">&gt;</i></a>
+                                    <div class="sidebar-submenu">
+                                        <a href="#" style="color: #005da7; font-weight: bold;">Tra cứu điểm học phần</a>
+                                    </div>
+                                </li>
+                                <li><a href="#">Giờ giảng <i class="arrow">&gt;</i></a></li>
+                                <li><a href="#">Hồ sơ sinh viên ĐH hệ CQ <i class="arrow">&gt;</i></a></li>
+                                <li><a href="#">Hệ sau đại học <i class="arrow">&gt;</i></a></li>
+                                <li><a href="#">Tuyển sinh Đại học hệ Chính quy <i class="arrow">&gt;</i></a></li>
+                                <li><a href="#">Hồ sơ cán bộ C.Chức V.Chức <i class="arrow">&gt;</i></a></li>
+                                <li><a href="#">Kết quả khảo sát các lớp học phần <i class="arrow">&gt;</i></a></li>
+                            </ul>
+                        </div>
+
+                        <div class="sidebar-section" style="margin-bottom: 20px;">
+                            <div class="sidebar-header">Cán bộ - Giảng viên</div>
+                            <ul class="sidebar-menu">
+                                <li><a href="#">Thông báo <i class="arrow">&gt;</i></a></li>
+                                <li><a href="#">Chương trình đào tạo <i class="arrow">&gt;</i></a></li>
+                                <li><a href="#">Nghiên cứu khoa học <i class="arrow">&gt;</i></a></li>
+                                <li><a href="#">Đoàn thể <i class="arrow">&gt;</i></a></li>
+                                <li><a href="#" style="color: #005da7; font-weight: bold;">Phần mềm hỗ trợ</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Main Dashboard Content -->
+                    <div style="flex: 0 0 75%; max-width: 75%;">
+                        <div id="main-dashboard-content">
+                            <div class="loading-spinner" style="text-align: center; padding: 50px;">
+                                <p>Đang tải dữ liệu...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer (From Index) -->
+            <div id="Footer" class="wd-footer-container">
+                <div class="wd-center">
+                    <div class="wd-top-footer" style="display: flex; justify-content: space-between; padding: 30px 0;">
+                        <div class="wd-block-info-company">
+                            <h3 class="wd-title-footer">Tìm hiểu về chúng tôi</h3>
+                            <ul>
+                                <li><a href="#">Thông tin tuyển sinh</a></li>
+                                <li><a href="#">Các chương trình đào tạo</a></li>
+                            </ul>
+                        </div>
+                        <div class="wd-block-info-company">
+                            <h3 class="wd-title-footer">Các liên kết khác</h3>
+                            <ul>
+                                <li><a href="#">E-learning</a></li>
+                                <li><a href="#">Thư viện</a></li>
+                            </ul>
+                        </div>
+                        <div class="wd-block-info-company social">
+                            <h3 class="wd-title-footer">Kết nối</h3>
+                            <ul class="wd-social" style="display: flex; list-style: none; padding: 0; gap: 15px;">
+                                <li><span class="wd-icon-28 wd-icon-facebook"></span> Facebook</li>
+                                <li><span class="wd-icon-28 wd-icon-youtube"></span> Youtube</li>
+                                <li><span class="wd-icon-28 wd-icon-tiktok"></span> TikTok</li>
+                            </ul>
+                        </div>
+                        <div class="wd-block-info-company last">
+                        </div>
+                    </div>
+                    <div class="wd-footer" style="border-top: 1px solid #ddd; padding: 20px 0; text-align: center; color: #666; font-size: 13px;">
+                        <p>Bản quyền Trường Đại học Kinh Tế Đà Nẵng</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <!-- Modal Nhập điểm từ Excel -->
+    <div id="grading-import-modal-unique" class="grading-import-modal-unique">
+        <div class="excel-modal-content">
+            <div class="excel-modal-header">
+                <h2 id="modal-wd-title">Xuất danh sách điểm Sinh viên</h2>
+                <span class="close-modal" id="close-excel-modal">&times;</span>
+            </div>
+            <div class="excel-modal-body">
+                <div class="excel-instruction">
+                    <p><b>B1:</b> Nhấn nút <i>"Xuất danh sách Sinh viên"</i> bên dưới để hệ thống khởi chạy mô hình <b>CTAB-GAN</b>.</p>
+                    <p><b>B2:</b> Hệ thống sẽ sử dụng AI để sinh dữ liệu điểm giả lập dựa trên đặc trưng của lớp học phần này.</p>
+                    <p style="color: #ff0000; font-style: italic; font-weight: bold;">
+                        * Lưu ý: Đây là dữ liệu được sinh bởi mô hình GAN. Dữ liệu chi tiết từng sinh viên có thể không trùng khớp hoàn toàn với thực tế, nhưng các chỉ số thống kê và phân phối điểm vẫn đảm bảo tính chính xác cho mục đích nghiên cứu.
+                    </p>
+                </div>
+
+                <div class="dashboard-card" style="margin-top: 10px;">
+                    <div class="dashboard-card-title" style="font-size: 15px;">Hỗ trợ xuất danh sách điểm</div>
+                    <p style="color: #005da7; font-weight: bold; margin-bottom: 15px; font-size: 13px; line-height: 1.4;">
+                        ĐỌC KỸ LƯU Ý HƯỚNG DẪN SỬ DỤNG TRƯỚC KHI SỬ DỤNG CHỨC NĂNG NÀY.
+                    </p>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <button type="button" class="excel-btn" id="btn-export-ctabgan">Xuất danh sách Sinh viên</button>
+                    </div>
+                </div>
+
+                <!-- Preview Area -->
+                <div class="preview-area" style="max-height: 400px; overflow-y: auto; border: 1px solid #eee; padding: 10px; font-size: 12px; color: #888; text-align: center;">
+                    Dữ liệu xem trước sẽ hiển thị ở đây sau khi chọn file...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
