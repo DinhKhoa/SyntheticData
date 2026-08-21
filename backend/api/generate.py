@@ -15,6 +15,7 @@ router = APIRouter(tags=["Generate"])
 
 # ──────────────── Model Status ────────────────
 
+
 @router.get("/api/model/status", response_model=ModelStatusResponse)
 def get_model_status():
     """Kiem tra model CTAB-GAN+ da duoc load chua."""
@@ -22,6 +23,7 @@ def get_model_status():
 
 
 # ──────────────── Generate ────────────────
+
 
 @router.post("/api/generate")
 def generate_synthetic_data(
@@ -43,32 +45,32 @@ def generate_synthetic_data(
     db = SessionLocal()
     course = db.query(Course).filter(Course.id == body.course_id).first()
     db.close()
-    
+
     if not course:
         raise HTTPException(status_code=404, detail="Lop hoc khong ton tai")
 
-    # Sinh toàn bộ dữ liệu của lớp (không giới hạn 5 dòng khi preview nữa)
     n_to_gen = body.n_samples if body.n_samples > 0 else course.so_sv
-    
-    if n_to_gen <= 0: n_to_gen = 50
+
+    if n_to_gen <= 0:
+        n_to_gen = 50
 
     try:
         # 3. Sinh du lieu
         data = model_service.generate(n_to_gen)
         df = pd.DataFrame(data)
-        
+
         # Mapping lai cac cot de trung khop voi format DUE
-        df['Lớp học phần'] = course.ma_lop_hp
-        df['Tên học phần'] = course.ten_mon_hoc
-        
+        df["Lớp học phần"] = course.ma_lop_hp
+        df["Tên học phần"] = course.ten_mon_hoc
+
         # Làm tròn điểm đến 1 chữ số thập phân
-        for col in ['Điểm Tp1', 'Điểm Tp2', 'Điểm Tp3', 'Điểm TB', 'Thang điểm 4']:
+        for col in ["Điểm Tp1", "Điểm Tp2", "Điểm Tp3", "Điểm TB", "Thang điểm 4"]:
             if col in df.columns:
                 df[col] = df[col].astype(float).round(1)
-        
+
         # Reorder columns cho dep
         cols = df.columns.tolist()
-        preferred_order = ['Lớp học phần', 'Tên học phần']
+        preferred_order = ["Lớp học phần", "Tên học phần"]
         other_cols = [c for c in cols if c not in preferred_order]
         df = df[preferred_order + other_cols]
 
@@ -76,19 +78,19 @@ def generate_synthetic_data(
             return {
                 "message": "Preview data",
                 "n_samples": n_to_gen,
-                "data": df.to_dict(orient="records")
+                "data": df.to_dict(orient="records"),
             }
 
         # 4. Xuat file CSV (UTF-8 with BOM cho Excel)
         stream = io.BytesIO()
-        df.to_csv(stream, index=False, encoding='utf-8-sig')
+        df.to_csv(stream, index=False, encoding="utf-8-sig")
         stream.seek(0)
 
         filename = f"Synthetic_Data_{course.ma_lop_hp}.csv"
         return StreamingResponse(
             stream,
             media_type="text/csv",
-            headers={"Content-Disposition": f"attachment; filename={filename}"}
+            headers={"Content-Disposition": f"attachment; filename={filename}"},
         )
 
     except Exception as e:

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTAB-GAN+ MODEL Testbed</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Custom CSS Stylesheet -->
+    <link rel="stylesheet" href="test_model.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="header-brand">
+                <img src="../images/img_042.png" alt="DHKT Logo" class="logo-img">
+                <div class="header-title-wrapper">
+                    <h1>CTAB-GAN+ MODEL</h1>
+                </div>
+            </div>
+            <div class="status-container">
+                <div class="status-indicator" id="model-indicator"></div>
+                <span id="model-status-text">Checking Model Status...</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container" id="main-container">
+        <!-- Sidebar controls -->
+        <aside>
+            <!-- Authentication Card -->
+            <div class="card" id="auth-card">
+                <div class="card-title">
+                    Authentication
+                </div>
+                
+                <!-- If guest -->
+                <div id="auth-guest-view">
+                    <div class="quick-fill-badge" id="quick-fill-trigger" title="Click to fill credentials">
+                        💡 Quick Test Credentials:<br>
+                        Username: <strong>thuthaotran@due.udn.vn</strong><br>
+                        Password: <strong>123456</strong>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" placeholder="Enter teacher email">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Enter password">
+                    </div>
+                    <button class="btn btn-primary" id="btn-login">
+                        Sign In
+                    </button>
+                </div>
+
+                <!-- If logged in -->
+                <div id="auth-user-view" style="display: none;">
+                    <div class="user-profile">
+                        <div class="user-avatar" id="avatar-initials">T</div>
+                        <div class="user-details">
+                            <div class="user-name" id="user-display-name">Trần Thị Thu Thảo</div>
+                            <div class="user-role">Academic Lecturer</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline" id="btn-logout">
+                        Sign Out
+                    </button>
+                </div>
+            </div>
+
+            <!-- Controller Board Card -->
+            <div class="card" id="controller-card" style="display: none;">
+                <div class="card-title">
+                    Model Controls
+                </div>
+
+                <div class="form-group">
+                    <label for="course-select">Target Class / Course</label>
+                    <select id="course-select">
+                        <option value="">-- Fetching Classes... --</option>
+                    </select>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 24px;">
+                    <label for="n-samples">Number of Samples (n_samples)</label>
+                    <input type="number" id="n-samples" value="10" min="1" max="1000" step="1">
+                    <span class="input-hint">Overrides default class student size</span>
+                </div>
+
+                <button class="btn btn-accent" id="btn-generate" disabled>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-right:2px;"><path d="m12 3-1.912 5.886L5 10.8l5.088 1.914L12 18.6l1.912-5.886L19 10.8l-5.088-1.914Z"/></svg>
+                    Run Generator
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Display Panel -->
+        <main>
+            <div class="card" id="output-card" style="min-height: 500px; display: none;">
+                <div class="data-panel-header">
+                    <div class="data-panel-title" id="output-title">Synthetic Output Preview</div>
+                    <div class="data-meta-badges" id="meta-badges" style="display: none; gap: 8px;">
+                        <button type="button" class="btn-export csv" id="btn-export-csv">
+                            <img src="../images/excel_icon.png" alt="CSV">
+                            Export CSV
+                        </button>
+                        <button type="button" class="btn-export word" id="btn-export-word">
+                            <img src="../images/word_icon.png" alt="Word">
+                            Export Word
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Table Container -->
+                <div class="table-wrapper">
+                    <table id="results-table">
+                        <thead id="table-head">
+                            <tr>
+                                <th style="width: 50px; text-align: center;">No.</th>
+                                <th>Major</th>
+                                <th>Class</th>
+                                <th>Student ID</th>
+                                <th>Full Name</th>
+                                <th>Course ID</th>
+                                <th style="text-align: center;">Credit Units</th>
+                                <th style="text-align: center;">Component Score 1</th>
+                                <th style="text-align: center;">Component Score 2</th>
+                                <th style="text-align: center;">Component Score 3</th>
+                                <th style="text-align: center;">Final Average Score</th>
+                                <th style="text-align: center;">GPA on 4.0 Scale</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body">
+                            <tr>
+                                <td colspan="12" class="empty-placeholder">
+                                    <div class="empty-icon">📂</div>
+                                    <div class="empty-text">No data generated yet</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Accordion for raw JSON response -->
+                <div class="accordion" id="json-accordion" style="display: none;">
+                    <div class="accordion-header" id="accordion-toggle">
+                        <span>Show Raw Synthetic JSON Data</span>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+                    </div>
+                    <div class="accordion-content" id="accordion-body">
+                        <pre id="json-raw-output">{}</pre>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast-notify">Notification Message</div>
+
+    <script src="test_model.js"></script>
+</body>
+</html>
